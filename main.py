@@ -10,9 +10,12 @@ LINE = (
 
 
 def render() -> str:
-    # Gate: exactly one non-empty line within the 1-200 character limit.
+    # Gate: exactly one non-empty plain-English line, 1-200 characters,
+    # no brands and no links (no URL markers, no '@').
     if "\n" in LINE or not 1 <= len(LINE) <= 200:
         raise ValueError("line outside the one-line 1-200 character gate")
+    if "http" in LINE or "www." in LINE or "@" in LINE:
+        raise ValueError("line must carry no brands and no links")
     return LINE + "\n"
 
 
